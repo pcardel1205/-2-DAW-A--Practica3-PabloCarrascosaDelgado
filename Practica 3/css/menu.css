@@ -1,6 +1,6 @@
 /* Cover section at the top of the page */
 header {
-    background-image: url(/assets/Menu.png);
+    background-image: url(../assets/Menu.png);
     background-position: 50% 35%;
     background-repeat: no-repeat;
     background-size: cover;

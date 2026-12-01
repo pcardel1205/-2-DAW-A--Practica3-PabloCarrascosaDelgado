@@ -1,6 +1,6 @@
 /* Main cover with the background image, title and buttons. */
 header {
-    background-image: url(/assets/Portada.png);
+    background-image: url(../assets/Portada.png);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;

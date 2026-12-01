@@ -1,6 +1,6 @@
 /* Page cover */
 header {
-    background-image: url(/assets/Contact.png);
+    background-image: url(../assets/Contact.png);
     background-position: 50% 35%;
     background-repeat: no-repeat;
     background-size: cover;

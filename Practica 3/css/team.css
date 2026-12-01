@@ -1,6 +1,6 @@
 /* Top banner of the team page */
 header {
-    background-image: url(/assets/OurTeam.png);
+    background-image: url(../assets/OurTeam.png);
     background-position: 50% 35%;
     background-repeat: no-repeat;
     background-size: cover;
