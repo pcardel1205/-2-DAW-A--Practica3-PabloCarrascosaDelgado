@@ -1,0 +1,579 @@
+/* Cover section at the top of the page */
+header {
+    background-image: url(/assets/Menu.png);
+    background-position: 50% 35%;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    padding-top: 20px;
+
+    position: relative;
+
+    /* Dark layer over the background image */
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        /* background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 75%); */
+        z-index: 0;
+    }
+
+    .cover-content {
+        padding-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 1;
+
+        h1 {
+            font-weight: 500;
+            font-size: clamp(4rem, 9vw, 6rem);
+            text-align: center;
+        }
+
+        img {
+            width: 296px;
+            height: 61px;
+        }
+
+        p {
+            width: 60%;
+            text-align: center;
+            margin-top: 20px;
+        }
+    }
+}
+
+
+
+/*------------------------------------------------------------OUR TASTING MENUS------------------------------------------------------------*/
+
+.tasting-menus {
+    background-color: var(--back-dark-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .menus-title {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+
+        h2 {
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            font-weight: 200;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+    }
+
+    .menus-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        p {
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+    }
+
+    /* Both tasting menus are displayed next to each other */
+    .menus {
+        display: flex;
+        justify-content: center;
+        gap: clamp(1.5rem, 3vw, 3rem);
+
+        /* First tasting menu card */
+        .menu-1 {
+            background-color: var(--footer);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 677px;
+
+            transition: .3s ease;
+
+            &:hover {
+                transform: scale(1.01);
+            }
+
+            .menu-image {
+                width: 100%;
+
+                img {
+                    width: 100%;
+                    max-width: 677px;
+                    border-radius: 15px 15px 0 0;
+                    height: 300px;
+                    object-fit: cover;
+                }
+            }
+
+            .menu-separator {
+
+                img {
+                    width: 100%;
+                    max-width: 300px;
+                    transform: rotate(180deg);
+                    margin: 1rem;
+                }
+            }
+
+            .menu-title {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                h1 {
+                    color: var(--contact);
+                    font-size: clamp(1.5rem, 2vw, 2.1rem);
+                    font-family: var(--fuente-titulos);
+                    font-weight: 500;
+                }
+
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 60%;
+                    height: 0.15rem;
+                    background-color: var(--gold);
+                    margin: 2rem;
+                }
+            }
+
+            .menu-dishes {
+                width: 70%;
+
+                .menu-dish {
+                    margin-bottom: 1rem;
+
+                    h3 {
+                        font-size: clamp(1.5rem, 1.7vw, 1.7rem);
+                        font-weight: 400;
+                        font-style: italic;
+                        margin-bottom: 0.3rem;
+
+                    }
+
+                    p {
+                        font-weight: 200;
+                        font-size: clamp(0.8rem, 1vw, 1.1rem);
+                    }
+                }
+            }
+
+            .price {
+                display: flex;
+                justify-content: center;
+                align-items: baseline;
+                color: var(--contact);
+                margin-bottom: 3rem;
+                padding-top: 17rem;
+
+                h3 {
+                    font-size: clamp(1.5rem, 2vw, 2rem);
+                    font-weight: 500;
+                }
+
+                p {
+                    font-size: clamp(0.8rem, 1vw, 1.1rem);
+                }
+            }
+        }
+
+        /* Second tasting menu card */
+        .menu-2 {
+            background-color: var(--footer);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 677px;
+
+            transition: .3s ease;
+
+            &:hover {
+                transform: scale(1.01);
+            }
+
+            .menu-image {
+                width: 100%;
+
+                img {
+                    width: 100%;
+                    max-width: 677px;
+                    border-radius: 15px 15px 0 0;
+                    height: 300px;
+                    object-fit: cover;
+                }
+            }
+
+            .menu-separator {
+
+                img {
+                    width: 100%;
+                    max-width: 300px;
+                    transform: rotate(180deg);
+                    margin: 1rem;
+                }
+            }
+
+            .menu-title {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                h1 {
+                    color: var(--contact);
+                    font-size: clamp(1.5rem, 2vw, 2.1rem);
+                    font-family: var(--fuente-titulos);
+                    font-weight: 500;
+                }
+
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 60%;
+                    height: 0.15rem;
+                    background-color: var(--gold);
+                    margin: 2rem;
+                }
+            }
+
+            .menu-dishes {
+                width: 70%;
+
+                .menu-dish {
+                    margin-bottom: 1rem;
+
+                    h3 {
+                        font-size: clamp(1.5rem, 1.7vw, 1.7rem);
+                        font-weight: 400;
+                        font-style: italic;
+                        margin-bottom: 0.3rem;
+
+                    }
+
+                    p {
+                        font-weight: 200;
+                        font-size: clamp(0.8rem, 1vw, 1.1rem);
+                    }
+                }
+            }
+
+            .price {
+                display: flex;
+                justify-content: center;
+                align-items: baseline;
+                color: var(--contact);
+                margin-bottom: 3rem;
+                padding-top: 5rem;
+
+                h3 {
+                    font-size: clamp(1.5rem, 2vw, 2rem);
+                    font-weight: 500;
+                }
+
+                p {
+                    font-size: clamp(0.8rem, 1vw, 1.1rem);
+                }
+            }
+        }
+    }
+
+    /* Button below the tasting menus */
+    .menus-button {
+        .btn {
+            display: block;
+            width: fit-content;
+            /* Keeps the button from taking up the full width */
+            margin: 3rem auto;
+
+            background-color: var(--buttons);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            font-size: clamp(1.125rem, 1.080rem, 1.25rem);
+            padding: clamp(.7rem, 1.3vw, 2rem);
+            color: var(--contact);
+            text-decoration: none;
+
+            transition: .3s ease-out;
+
+            &:hover {
+                background-color: var(--gold);
+                color: var(--back-dark-color);
+
+                transform: scale(1.02);
+            }
+        }
+    }
+}
+
+/* On smaller screens, the two menu cards are stacked */
+@media (max-width: 800px) {
+    .tasting-menus {
+        .menus {
+            flex-direction: column;
+        }
+    }
+}
+
+/*------------------------------------------------------------SIGNATURE DISHES------------------------------------------------------------*/
+
+.signature-dishes {
+    background-color: var(--back-light-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .dishes-title {
+        width: 100%;
+        max-width: 980px;
+
+        h2 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 100%;
+        }
+    }
+
+    .dishes-intro {
+        display: flex;
+        gap: clamp(1.5rem, 3vw, 3rem);
+        margin-bottom: 5rem;
+
+        p {
+            font-weight: 200;
+        }
+    }
+
+    /* Main dish is shown in a larger card */
+    .main-dish {
+        display: flex;
+        border: 1px solid var(--gold);
+        width: 90%;
+        margin-inline: auto;
+        /* Centers the main dish horizontally */
+        margin-bottom: 2.5rem;
+        background-color: var(--footer);
+
+        transition: .3s ease;
+
+        &:hover {
+            transform: scale(1.02);
+            background-color: rgb(34, 9, 9);
+        }
+
+        .main-image {
+            width: 55%;
+
+            img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+            }
+        }
+
+        .main-info {
+
+            width: 45%;
+            padding: clamp(2.5rem, 5vw, 5rem);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+
+
+            h2 {
+                width: 100%;
+                font-weight: 400;
+                font-size: clamp(1.5rem, 1.8vw, 2.1rem);
+                color: var(--contact);
+                margin-bottom: 2rem;
+            }
+
+            p {
+                width: 100%;
+            }
+        }
+    }
+
+    /* The other dishes are arranged in two columns */
+    .dishes {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 90%;
+        gap: clamp(1.5rem, 2.5vw, 2.5rem);
+        margin: auto;
+
+        .dish {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+
+            background-color: var(--footer);
+            border: 1px solid var(--gold);
+
+            transition: .3s ease;
+
+            &:hover {
+                transform: translateY(-10px);
+                background-color: rgb(34, 9, 9);
+            }
+
+            .dish-image {
+                width: 100%;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    object-fit: cover;
+                    display: block;
+                }
+            }
+
+            .dish-info {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: clamp(2.5rem, 5vw, 5rem);
+
+                h2 {
+                    width: 100%;
+                    font-weight: 400;
+                    font-size: clamp(1.5rem, 1.8vw, 2.1rem);
+                    color: var(--contact);
+                    margin-bottom: 1rem;
+                }
+
+                p {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    /* Allergen information at the bottom of the section */
+    .allergen-info {
+        width: 60%;
+        margin: auto;
+        padding: 1.5rem 0;
+        margin-top: 5rem;
+        margin-bottom: 3rem;
+
+        &::before,
+        &::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 0.1rem;
+            background-color: var(--gold);
+        }
+
+        &::before {
+            margin-bottom: 3rem;
+        }
+
+        &::after {
+            margin-top: 3rem;
+        }
+
+        h2 {
+            width: 100%;
+            font-weight: 400;
+            font-size: clamp(1.5rem, 1.8vw, 2.1rem);
+            color: var(--contact);
+            margin-bottom: 1rem;
+            text-align: center;
+
+        }
+
+        p {
+            width: 70%;
+            margin: auto;
+            text-align: center;
+        }
+    }
+}
+
+/* Layout changes for smaller screens */
+@media (max-width: 800px) {
+    .signature-dishes {
+
+        .dishes-intro {
+            flex-direction: column;
+        }
+
+        .main-dish {
+            width: 100%;
+            flex-direction: column;
+
+            .main-image,
+            .main-info {
+                width: 100%;
+
+                h2,
+                p {
+                    width: 100%;
+
+                }
+            }
+
+            .main-info {
+                padding-block: 2rem;
+                /* Adds space at the top and bottom */
+            }
+        }
+
+        .dishes {
+            grid-template-columns: 1fr;
+            width: 100%;
+        }
+
+        .allergen-info {
+            width: 100%;
+
+            p {
+                width: 100%;
+            }
+        }
+    }
+
+    .allergen-info {
+        width: 100%;
+
+        p {
+            width: 100%;
+        }
+    }
+}

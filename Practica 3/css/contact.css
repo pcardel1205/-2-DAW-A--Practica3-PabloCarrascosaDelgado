@@ -1,0 +1,478 @@
+/* Page cover */
+header {
+    background-image: url(/assets/Contact.png);
+    background-position: 50% 35%;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    padding-top: 20px;
+
+    position: relative;
+
+    /* Dark overlay so the text is easier to read */
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        /* background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 75%); */
+        z-index: 0;
+    }
+
+    .cover-content {
+        padding-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 1;
+
+        h1 {
+            font-weight: 500;
+            font-size: clamp(4rem, 9vw, 6rem);
+            text-align: center;
+        }
+
+        img {
+            width: 296px;
+            height: 61px;
+        }
+
+        p {
+            width: 60%;
+            text-align: center;
+            margin-top: 20px;
+        }
+    }
+}
+
+
+
+
+/* Table reservation section */
+.table-reservation {
+    background-color: var(--back-dark-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+
+    .reservation-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 3rem;
+
+        h2 {
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            font-weight: 200;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+
+    }
+
+    .reservation-content {
+        display: flex;
+        justify-content: center;
+        gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .reservation-left {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: clamp(0.8rem, 4vw, 5rem);
+    }
+
+    .reservation-image {
+        width: 100%;
+        margin-bottom: 2rem;
+
+        img {
+            width: 100%;
+            height: auto;
+            max-height: 930px;
+            object-fit: cover;
+            display: block;
+            border-radius: 1rem;
+        }
+    }
+
+    .reservation-description {
+        padding-bottom: 2rem;
+        border-bottom: 2px solid var(--gold);
+        margin-bottom: 2rem;
+
+        h3 {
+            font-size: clamp(1.3rem, 2vw, 1.8rem);
+            font-weight: 400;
+            color: var(--contact);
+            margin-bottom: .5rem;
+        }
+
+
+    }
+
+    .private-dining {
+        h3 {
+            font-size: clamp(1.3rem, 1.7vw, 1.8rem);
+            font-weight: 400;
+            color: var(--contact);
+            margin-bottom: .5rem;
+        }
+
+
+    }
+
+    /* Styles for the table booking form */
+    .reservation-form {
+        width: 40%;
+        border: 1px solid var(--gold);
+        border-radius: 1rem;
+        padding: clamp(2rem, 3vw, 3rem);
+        background-color: var(--footer);
+        margin-bottom: clamp(0.8rem, 4vw, 5rem);
+
+        h2 {
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            font-weight: 400;
+            color: var(--contact);
+            margin-bottom: 1rem;
+        }
+
+        .reservation-intro {
+            margin-bottom: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+
+        .reservation-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+
+            label {
+                font-size: clamp(1rem, 1.2vw, 1.2rem);
+                color: var(--contact);
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                background-color: rgba(189, 176, 146, 0.38);
+                border: 0;
+                border-radius: .3rem;
+                color: var(--text);
+                font-size: clamp(.8rem, 1.1vw, 1.1rem);
+                padding: 1rem;
+            }
+
+            textarea {
+                min-height: 6rem;
+                resize: none;
+            }
+
+            input[type="date"] {
+                color-scheme: dark;
+                /* Keeps the date picker in dark mode */
+            }
+
+            select {
+                cursor: pointer;
+            }
+
+            option {
+                background-color: var(--footer);
+                color: var(--text);
+            }
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--gold);
+            color: var(--footer);
+            font-weight: 700;
+            border: none;
+            border-radius: 0.3rem;
+            padding: 1rem;
+            font-size: clamp(0.8rem, 1.2vw, 1.2rem);
+            cursor: pointer;
+            margin-top: 5rem;
+
+            transition: .3s ease;
+
+            &:hover {
+                transform: scale(1.02);
+                background-color: var(--contact);
+            }
+        }
+    }
+}
+
+/* The reservation layout changes to one column on smaller screens */
+@media (max-width: 960px) {
+
+    .table-reservation {
+        .reservation-title {
+            width: 100%;
+        }
+
+        .reservation-content {
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .reservation-left,
+        .reservation-form {
+            width: 100%;
+        }
+    }
+}
+
+/* Contact form section */
+.contact {
+    background-color: var(--back-light-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .contact-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 3rem;
+
+        h2 {
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            font-weight: 200;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+    }
+
+    /* Two columns for the contact form fields */
+    .contact-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1rem, 2vw, 1.5rem);
+        margin: auto;
+        width: 100%;
+        max-width: 900px;
+        padding: clamp(2rem, 3vw, 3rem);
+        background-color: var(--footer);
+        border: 1px solid var(--gold);
+        border-radius: 1rem;
+        margin-bottom: clamp(0.8rem, 4vw, 5rem);
+
+        .reservation-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+
+            label {
+                font-size: clamp(1rem, 1.2vw, 1.2rem);
+                color: var(--contact);
+            }
+
+            input,
+            textarea {
+                width: 100%;
+                background-color: rgba(189, 176, 146, 0.38);
+                border: 0;
+                border-radius: .3rem;
+                color: var(--text);
+                font-size: clamp(.8rem, 1.1vw, 1.1rem);
+                padding: 1rem;
+            }
+
+            textarea {
+                min-height: 9rem;
+                resize: none;
+            }
+
+        }
+
+        /* The message box and button take up the full row */
+        .message-field {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 50%;
+            background-color: var(--gold);
+            color: var(--footer);
+            font-weight: 700;
+            border: none;
+            border-radius: 0.3rem;
+            padding: 1rem;
+            font-size: clamp(0.8rem, 1.1vw, 1.1rem);
+            cursor: pointer;
+
+            transition: .3s ease;
+
+            &:hover {
+                transform: scale(1.02);
+                background-color: var(--contact);
+            }
+        }
+    }
+}
+
+/* On mobile, the contact form fields are shown one below another */
+@media (max-width: 700px) {
+    .contact {
+        .contact-form {
+            grid-template-columns: 1fr;
+
+            .message-field,
+            button {
+                grid-column: 1;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}
+
+/* Restaurant location and opening hours */
+.find-us {
+    background-color: var(--back-dark-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .find-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 3rem;
+
+        h2 {
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            font-weight: 200;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+    }
+
+    .find-content {
+        display: flex;
+        gap: clamp(2rem, 4vw, 4rem);
+        width: 90%;
+        margin: auto;
+
+        .map {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            margin-bottom: clamp(0.8rem, 4vw, 5rem);
+
+            iframe {
+                width: 100%;
+                height: 100%;
+                min-height: 30rem;
+                filter: grayscale(0.5) brightness(1) sepia(0.1);
+                /* Gives the map a slightly darker, warmer look */
+
+
+            }
+        }
+
+        .find-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: clamp(0.8rem, 1.8vw, 1.8rem);
+            padding: clamp(1rem, 2vw, 2rem);
+            margin-bottom: clamp(0.8rem, 4vw, 5rem);
+
+            h2 {
+                font-size: clamp(1.3rem, 1.8vw, 1.8rem);
+                font-weight: 400;
+                color: var(--contact);
+            }
+
+            .hours {
+                display: flex;
+                flex-direction: column;
+                gap: .3rem;
+            }
+
+            .find-sentence {
+                p {
+                    font-family: var(--fuente-titulos);
+                    font-style: italic;
+                }
+            }
+        }
+    }
+}
+
+/* The map and location details are stacked on smaller screens */
+@media (max-width: 900px) {
+    .find-us {
+        .find-content {
+            flex-direction: column;
+            width: 100%;
+
+            .map,
+            .find-info {
+                width: 100%;
+            }
+
+            .map {
+                iframe {
+                    min-height: 22rem;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,577 @@
+/* Main cover with the background image, title and buttons. */
+header {
+    background-image: url(/assets/Portada.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    padding-top: 20px;
+    position: relative;
+
+
+
+    /* Keeps all the text and the logo in the middle of the cover. */
+    .cover-content {
+        padding-top: 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 2rem;
+
+        h1 {
+            font-weight: 500;
+            font-size: clamp(4rem, 9vw, 6rem);
+        }
+
+        h3 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 296px;
+            height: 61px;
+        }
+
+        p {
+            width: 40%;
+            text-align: center;
+            margin-top: 20px;
+        }
+    }
+
+    /* The two buttons are next to each other. */
+    .cover-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+
+        .btn-1 {
+            background-color: var(--buttons);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            color: var(--contact);
+            padding: clamp(.7rem, 1.3vw, 2rem);
+            text-decoration: none;
+            font-family: var(--fuente-parrafos);
+            font-size: clamp(1rem, 1.4vw, 1.3rem);
+            line-height: 1.5;
+            font-weight: 500;
+
+            transition: .3s ease-out;
+
+            /* Small effect when the mouse is over the button. */
+            &:hover {
+                background-color: var(--gold);
+                color: var(--back-dark-color);
+
+                transform: translateY(-5px);
+            }
+        }
+
+        .btn-2 {
+            background-color: var(--back-dark-color);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            color: var(--contact);
+            padding: clamp(.7rem, 1.3vw, 2rem);
+            text-decoration: none;
+            font-family: var(--fuente-parrafos);
+            font-size: clamp(1rem, 1.4vw, 1.3rem);
+            line-height: 1.5;
+            font-weight: 500;
+
+            transition: .3s ease-out;
+
+            &:hover {
+                background-color: var(--gold);
+                color: var(--back-dark-color);
+
+                transform: translateY(-5px);
+            }
+        }
+    }
+}
+
+/* Small adjustment for mobile screens. */
+@media (max-width: 640px) {
+
+    header {
+        .cover-content {
+            width: 900px;
+        }
+    }
+}
+
+/*------------------------------------------------------------OUR STORY------------------------------------------------------------*/
+/* Image and text about how the restaurant started. */
+
+.our-story {
+    background-color: var(--back-dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+    width: 100%;
+    padding: clamp(3rem, 6vw, 5rem);
+
+    img {
+        width: 100%;
+        max-width: 570px;
+        height: auto;
+
+        transition: .2s ease-in-out;
+
+        &:hover {
+            transform: scale(1.01);
+        }
+    }
+
+    /* Text next to the image. */
+    .story-content {
+        width: 50%;
+
+        h2 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+        }
+    }
+}
+
+/* On smaller screens the image and text go one below the other. */
+@media (max-width: 1200px) {
+
+    .our-story {
+        flex-direction: column;
+        gap: 2.5rem;
+        padding: 2rem;
+
+        .story-content {
+            width: 100%;
+        }
+    }
+}
+
+/*------------------------------------------------------------OUR PHILOSOPHY------------------------------------------------------------*/
+/* This section shows the ideas behind the restaurant. */
+
+.our-philosophy {
+    background-color: var(--back-light-color);
+
+    .philosophy-content {
+        width: 100%;
+        align-items: center;
+        padding: clamp(3rem, 6vw, 5rem);
+
+        .philosophy-text {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+
+            h2 {
+                font-weight: 200;
+                font-size: clamp(1.5rem, 2vw, 2.5rem);
+                border-bottom: 2px solid var(--gold);
+                color: var(--contact);
+                margin-bottom: 3rem;
+                padding-bottom: 1rem;
+                width: 100%;
+                max-width: 800px;
+                text-align: center;
+            }
+
+            p {
+                text-align: center;
+                width: 100%;
+                max-width: 800px;
+            }
+        }
+
+        /* Cards for the main points of our philosophy. */
+        .philosophy-cards {
+            display: flex;
+            gap: clamp(1.2rem, 2.5vw, 2rem);
+            justify-content: center;
+            flex-wrap: wrap;
+
+            .philosophy-card {
+                background-color: var(--back-dark-color);
+                border: 1px solid var(--gold);
+                border-radius: 15px;
+
+                transition: .3s ease-out;
+
+                display: flex;
+                flex: 1;
+                align-items: center;
+                margin-top: 6rem;
+                padding: 2rem;
+
+                img {
+                    width: 200px;
+                    height: auto;
+                    padding-right: 1rem;
+                }
+
+                h3 {
+                    text-align: center;
+                    justify-content: center;
+                    align-items: center;
+                    font-weight: 400;
+                    font-size: clamp(1.5rem, 2vw, 2rem);
+                    color: var(--contact);
+                }
+
+                &:hover {
+                    transform: translateY(-10px);
+                }
+            }
+        }
+    }
+
+    .philosophy-sentence {
+        width: 100%;
+        padding-bottom: 7rem;
+
+        p {
+            text-align: center;
+            font-family: var(--fuente-titulo);
+            font-style: italic;
+            font-size: clamp(1.4rem, 2vw, 2rem);
+        }
+    }
+}
+
+/* Makes the text fit better on smaller screens. */
+@media (max-width: 800px) {
+
+    .our-philosophy {
+
+        .philosophy-content {
+            .philosophy-text {
+
+                h2 {
+                    width: 100%;
+                }
+
+                p {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+/*------------------------------------------------------------OUR ATMOSPHERE------------------------------------------------------------*/
+/* Photos and text showing the atmosphere of the restaurant. */
+
+.our-atmosphere {
+    background-color: var(--back-dark-color);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: clamp(3rem, 6vw, 5rem);
+    gap: 2rem;
+
+
+    .atmosphere-content {
+        .atmosphere-title {
+            width: 100%;
+
+            h2 {
+                font-weight: 200;
+                font-size: clamp(1.5rem, 2vw, 2.5rem);
+                border-bottom: 2px solid var(--gold);
+                color: var(--contact);
+                margin-bottom: 3rem;
+                padding-bottom: 1rem;
+                width: 100%;
+            }
+        }
+
+        .atmosphere-sentence {
+            width: 100%;
+            margin-bottom: 2rem;
+
+            p {
+                font-family: var(--fuente-titulo);
+                font-style: italic;
+                font-size: clamp(1.4rem, 2vw, 2rem);
+            }
+        }
+
+        .atmosphere-image {
+            width: 100%;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+
+                transition: .2s ease-in-out;
+
+                &:hover {
+                    transform: scale(1.01);
+                }
+            }
+        }
+    }
+
+    /* Text and image on the other side. */
+    .atmosphere-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+
+        p {
+            margin-bottom: 1.2rem;
+
+        }
+
+        img {
+            width: 100%;
+            max-width: 503px;
+            height: auto;
+        }
+    }
+}
+
+/* Changes to one column when there is less space. */
+@media (max-width: 1400px) {
+    .our-atmosphere {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/*------------------------------------------------------------CULINARY EXPERIENCE------------------------------------------------------------*/
+/* Main section about the dishes and the cooking experience. */
+
+.culinary-experience {
+    background-color: var(--back-light-color);
+    padding: clamp(3rem, 6vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .culinary-title {
+        width: 100%;
+
+        h2 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 65%;
+            text-align: right;
+            margin-left: auto;
+            /* para que se pegue a la derecha encima de la imagen*/
+        }
+    }
+
+    /* Quote and button above the large image. */
+    .culinary-sentence {
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 1fr);
+        justify-content: space-between;
+        width: 100%;
+        align-items: center;
+        margin-bottom: 3rem;
+        gap: 2rem;
+
+        p {
+            font-family: var(--fuente-titulo);
+            font-style: italic;
+            font-size: clamp(1.4rem, 2vw, 2rem);
+        }
+
+        .btn {
+            background-color: var(--buttons);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            color: var(--contact);
+            font-size: clamp(1.125rem, 1.080rem, 1.25rem);
+            padding: clamp(.7rem, 1.3vw, 2rem);
+            text-decoration: none;
+
+            transition: .3s ease-out;
+
+            &:hover {
+                background-color: var(--gold);
+                color: var(--back-dark-color);
+
+                transform: scale(1.02);
+            }
+        }
+    }
+
+    .culinary-image {
+        width: 100%;
+        margin-bottom: 3rem;
+
+        img {
+            width: 100%;
+            height: auto;
+
+            transition: .2s ease-in-out;
+
+            &:hover {
+                transform: scale(1.01);
+            }
+        }
+    }
+
+    .culinary-text {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(1.5rem, 3vw, 3rem);
+
+        p {
+            margin-bottom: 1.2rem;
+            width: 100%;
+        }
+    }
+}
+
+/* Stacks the content and text on smaller screens. */
+@media (max-width: 760px) {
+
+    .culinary-experience {
+        .culinary-title {
+
+            h2 {
+                width: 100%;
+            }
+        }
+
+        .culinary-sentence {
+            grid-template-columns: 6fr;
+            text-align: center;
+
+            .btn {
+                justify-self: center;
+                /* Centers the button on mobile. */
+                text-align: center;
+                width: 70%;
+            }
+        }
+
+        .culinary-text {
+            grid-template-columns: 1fr;
+            text-align: justify;
+        }
+    }
+}
+
+/*------------------------------------------------------------FRESHNESS AND QUALITY------------------------------------------------------------*/
+/* Shows the ingredients used in the kitchen. */
+
+.freshness-quality {
+    background-color: var(--back-dark-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .freshness-title {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+
+        h2 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+    }
+
+    /* Three ingredient cards in a row on larger screens. */
+    .freshness-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        margin-top: 3rem;
+        gap: clamp(1.2rem, 3vw, 2.5rem);
+        margin-bottom: 5rem;
+
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 6rem;
+
+        .freshness-card {
+            width: 100%;
+
+            img {
+                border: 1px solid var(--gold);
+                width: 100%;
+                height: auto;
+                margin-bottom: 2rem;
+            }
+
+            p {
+                margin-bottom: 1.2rem;
+                width: 100%;
+            }
+
+            transition: .4s ease-out;
+
+            &:hover {
+                transform: translateY(-15px);
+            }
+        }
+    }
+
+    .freshness-sentence {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        p {
+            font-family: var(--fuente-titulo);
+            font-style: italic;
+            font-size: clamp(1.4rem, 2vw, 2rem);
+            text-align: center;
+        }
+    }
+}
+
+/* The ingredient cards are stacked on mobile. */
+@media (max-width: 760px) {
+    .freshness-quality {
+
+        .freshness-cards {
+            grid-template-columns: 1fr;
+
+            .freshness-card {
+
+                p {
+                    text-align: justify;
+                }
+            }
+        }
+    }
+}

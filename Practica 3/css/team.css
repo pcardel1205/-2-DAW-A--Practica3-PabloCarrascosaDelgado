@@ -1,0 +1,415 @@
+/* Top banner of the team page */
+header {
+    background-image: url(/assets/OurTeam.png);
+    background-position: 50% 35%;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    padding-top: 20px;
+
+    position: relative;
+
+    /* Adds a dark layer so the text is easier to read */
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        /* background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 75%); */
+        z-index: 0;
+    }
+
+    .cover-content {
+        padding-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 1;
+
+        h1 {
+            font-weight: 500;
+            font-size: clamp(4rem, 9vw, 6rem);
+            text-align: center;
+        }
+
+        img {
+            width: 296px;
+            height: 61px;
+        }
+
+        p {
+            width: 40%;
+            text-align: center;
+            margin-top: 20px;
+        }
+    }
+}
+
+/* Adjust the cover for smaller screens */
+@media (max-width: 640px) {
+
+    header {
+        .cover-content {
+            width: 900px;
+        }
+    }
+}
+
+/*------------------------------------------------------------HEAD CHEF------------------------------------------------------------*/
+
+/* Main section with the head chef's information */
+.heart-kitchen {
+    background-color: var(--back-dark-color);
+    padding: clamp(3rem, 6vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .heart-title {
+        width: 100%;
+        max-width: 1460px;
+
+        h2 {
+            width: 50%;
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+        }
+    }
+
+    .heart-container {
+        width: 100%;
+        max-width: 1460px;
+        align-items: center;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        gap: clamp(1.25rem, 2.5vw, 2.1875rem);
+
+        /* Chef image and text are displayed side by side */
+        .heart-image {
+
+            img {
+                width: 100%;
+                max-width: 627px;
+                height: auto;
+                object-fit: cover;
+
+                transition: .2s ease-in-out;
+
+                &:hover {
+                    transform: scale(1.01);
+                }
+            }
+        }
+
+        .heart-content {
+
+            .heart-content-title {
+                h2 {
+                    font-weight: 200;
+                    font-style: italic;
+                    font-size: clamp(1.5rem, 2vw, 2.5rem);
+                    color: var(--text);
+                    margin-bottom: 1rem;
+                }
+            }
+
+            .heart-content-subtitle {
+                width: 100%;
+
+                h3 {
+                    font-weight: 200;
+                    font-size: clamp(1.5rem, 1.8vw, 2.1rem);
+                    color: var(--contact);
+                    margin-bottom: 3rem;
+                    padding-bottom: 1rem;
+                    border-bottom: 2px solid var(--gold);
+                }
+            }
+
+            .heart-content-text {
+                width: 100%;
+                max-width: 787px;
+
+                p {
+                    font-size: clamp(1rem, 2vw, 1.6rem);
+                    margin-bottom: 1.2rem;
+                }
+            }
+
+            .heart-content-stars {
+                margin-top: 3rem;
+
+                img {
+                    display: block;
+                    width: 100%;
+                    max-width: 197px;
+                    height: auto;
+                }
+            }
+        }
+    }
+}
+
+/* Stack the chef image and text on smaller screens */
+@media (max-width: 1200px) {
+    .heart-kitchen {
+        .heart-title {
+            h2 {
+                width: 100%;
+            }
+        }
+
+        .heart-container {
+            display: flex;
+            flex-direction: column;
+
+            .heart-content {
+                h2 {
+                    text-align: center;
+                }
+
+                h3 {
+                    text-align: center;
+                }
+
+                .heart-content-stars {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                }
+            }
+        }
+    }
+}
+
+/*------------------------------------------------------------KITCHEN TEAM------------------------------------------------------------*/
+
+/* Cards for the rest of the kitchen team */
+.kitchen-team {
+    background-color: var(--back-light-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .kitchen-team-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 3rem;
+
+        h2 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+    }
+
+    /* Two cards per row on larger screens */
+    .kitchen-team-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(2rem, 5vw, 3.75rem);
+        place-items: center;
+
+        .kitchen-team-card {
+            border: 1px solid var(--gold);
+            padding: 3rem;
+            width: 100%;
+            max-width: 729px;
+            background-color: var(--footer);
+
+            transition: .3s ease-out;
+
+            /* Move the card up a little when hovering */
+            &:hover {
+                transform: translateY(-10px);
+                background-color: rgb(34, 9, 9);
+            }
+
+            .member-image {
+                padding-bottom: 1rem;
+                text-align: center;
+
+                img {
+                    width: 100%;
+                    max-width: 630px;
+                    height: 420px;
+
+                    object-fit: cover;
+                    object-position: top;
+                }
+            }
+
+            .member-text {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                h2 {
+                    font-weight: 200;
+                    font-style: italic;
+                    font-size: clamp(1.5rem, 2vw, 2.5rem);
+                    color: var(--text);
+                }
+
+                .member-name {
+                    width: 100%;
+                    max-width: 630px;
+                    text-align: center;
+
+                    h3 {
+                        width: 100%;
+                        font-weight: 400;
+                        font-size: clamp(1.5rem, 1.8vw, 2.1rem);
+                        color: var(--contact);
+                        margin-bottom: 3rem;
+                        padding-bottom: 1rem;
+                        border-bottom: 2px solid var(--gold);
+                    }
+                }
+
+                p {
+                    width: 100%;
+                    max-width: 630px;
+                    font-size: clamp(1rem, 2vw, 1.6rem);
+                    font-family: var(--fuente-parrafos);
+                    font-weight: 200;
+                    margin-bottom: 1.2rem;
+                }
+            }
+        }
+    }
+}
+
+/* Show one team card per row on smaller screens */
+@media (max-width:900px) {
+    .kitchen-team {
+        .kitchen-team-cards {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+/*------------------------------------------------------------OUR EXPERTS------------------------------------------------------------*/
+
+/* Sommelier and waiter section */
+.our-experts {
+    background-color: var(--back-dark-color);
+    padding: clamp(3rem, 6vw, 5rem);
+
+    .experts-title {
+        width: 100%;
+        max-width: 980px;
+
+        h2 {
+            font-weight: 200;
+            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            border-bottom: 2px solid var(--gold);
+            color: var(--contact);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            width: 100%;
+        }
+    }
+
+    /* Main content with the experts' image and description */
+    .experts-content {
+        display: flex;
+        gap: clamp(2rem, 2.5vw, 2rem);
+        margin-bottom: clamp(0.8rem, 4vw, 5rem);
+
+        .experts-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+
+                transition: .2s ease-in-out;
+
+                &:hover {
+                    transform: scale(1.01);
+                }
+            }
+        }
+
+        .experts-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+            max-width: 708px;
+
+            p {
+                font-size: clamp(1rem, 2vw, 1.6rem);
+                margin-bottom: 1.2rem;
+
+            }
+
+            img {
+                width: 100%;
+                max-width: 503px;
+                height: auto;
+            }
+        }
+    }
+
+    /* Images of the restaurant staff */
+    .waiters {
+        display: flex;
+        gap: clamp(1rem, 2.5vw, 2rem);
+        justify-content: space-around;
+
+        .waiter-image {
+            img {
+                width: 100%;
+                max-width: 463px;
+                height: auto;
+                object-fit: cover;
+
+                border: 1px solid var(--gold);
+
+                transition: .3s ease-out;
+
+                &:hover {
+                    transform: translateY(-10px);
+                }
+            }
+        }
+    }
+}
+
+/* Put the experts' content in one column on smaller screens */
+@media (max-width: 900px) {
+    .our-experts {
+        .experts-content {
+            flex-direction: column;
+
+            .experts-text {
+                max-width: none;
+            }
+        }
+    }
+}
